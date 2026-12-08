@@ -1,0 +1,130 @@
+// shape — запасная 3D-форма, рисуется кодом
+// obj/mtl — свои файлы из папки models/ (null = запасная форма)
+// colorMaterial — имя материала в .mtl, который перекрашивается
+const PRODUCTS = [{
+        id: 1,
+        name: 'Сыворотка с витамином C',
+        cat: 'face',
+        shape: 'serum',
+        icon: '💧',
+        bg: 'linear-gradient(135deg,#fde9c8,#f9d3a0)',
+        price: 2490,
+        oldPrice: 3200,
+        rating: 4.9,
+        reviews: 342,
+        desc: 'Лёгкая сыворотка для сияния кожи: выравнивает тон и защищает от свободных радикалов. Флакон с пипеткой, 30 мл.',
+        colorLabel: 'Цвет крышки',
+        colorMaterial: 'cap',
+        obj: 'model.obj',
+        mtl: 'model.mtl',
+        colors: [
+            { name: 'Золото', hex: '#d4af37' }, { name: 'Розовое золото', hex: '#d99a8f' },
+            { name: 'Серебро', hex: '#c0c0c8' }, { name: 'Чёрный', hex: '#222222' },
+        ],
+        specs: [
+            ['Объём', '30 мл'],
+            ['Тип кожи', 'Все типы'],
+            ['Активный компонент', 'Витамин C 10%'],
+            ['Срок годности', '24 месяца']
+        ],
+    },
+    {
+        id: 2,
+        name: 'Увлажняющий крем для лица',
+        cat: 'face',
+        shape: 'jar',
+        icon: '🫙',
+        bg: 'linear-gradient(135deg,#e8f3f1,#cfe6e2)',
+        price: 1890,
+        oldPrice: 2300,
+        rating: 4.7,
+        reviews: 218,
+        desc: 'Питательный крем на каждый день с гиалуроновой кислотой.',
+        colorLabel: 'Цвет крышки',
+        colorMaterial: 'cap',
+        obj: null,
+        mtl: null,
+        colors: [
+            { name: 'Золото', hex: '#d4af37' }, { name: 'Розовый', hex: '#e8a0b4' },
+            { name: 'Мятный', hex: '#8fd3c0' },
+        ],
+        specs: [
+            ['Объём', '50 мл'],
+            ['Тип кожи', 'Сухая и нормальная']
+        ],
+    },
+    {
+        id: 3,
+        name: 'Матовая помада',
+        cat: 'makeup',
+        shape: 'lipstick',
+        icon: '💄',
+        bg: 'linear-gradient(135deg,#fbd5dc,#f4a9b8)',
+        price: 1290,
+        oldPrice: 1590,
+        rating: 4.8,
+        reviews: 509,
+        desc: 'Стойкая матовая помада с насыщенным цветом.',
+        colorLabel: 'Оттенок',
+        colorMaterial: 'cap',
+        obj: null,
+        mtl: null,
+        colors: [
+            { name: 'Красный', hex: '#c0152f' }, { name: 'Розовый', hex: '#e0728f' },
+            { name: 'Нюд', hex: '#c98f7b' }, { name: 'Бордо', hex: '#6e1a2c' },
+        ],
+        specs: [
+            ['Вес', '3.5 г'],
+            ['Финиш', 'Матовый']
+        ],
+    },
+    {
+        id: 4,
+        name: 'Парфюмерная вода «Aurora»',
+        cat: 'perfume',
+        shape: 'perfume',
+        icon: '🌸',
+        bg: 'linear-gradient(135deg,#efe3f7,#d9c3ee)',
+        price: 4990,
+        oldPrice: 5900,
+        rating: 4.9,
+        reviews: 187,
+        desc: 'Цветочно-древесный аромат.',
+        colorLabel: 'Цвет крышки',
+        colorMaterial: 'cap',
+        obj: null,
+        mtl: null,
+        colors: [
+            { name: 'Золото', hex: '#d4af37' }, { name: 'Серебро', hex: '#c0c0c8' },
+            { name: 'Чёрный', hex: '#222222' },
+        ],
+        specs: [
+            ['Объём', '50 мл'],
+            ['Шлейф', 'Средний']
+        ],
+    },
+    {
+        id: 5,
+        name: 'Парфюм-мист «Rose»',
+        cat: 'perfume',
+        shape: 'perfume',
+        icon: '🌹',
+        bg: 'linear-gradient(135deg,#fde4ea,#f8c6d2)',
+        price: 1990,
+        oldPrice: 2490,
+        rating: 4.6,
+        reviews: 96,
+        desc: 'Лёгкий мист с нежным ароматом розы.',
+        colorLabel: 'Цвет крышки',
+        colorMaterial: 'cap',
+        obj: null,
+        mtl: null,
+        colors: [
+            { name: 'Розовое золото', hex: '#d99a8f' }, { name: 'Золото', hex: '#d4af37' },
+        ],
+        specs: [
+            ['Объём', '100 мл'],
+            ['Шлейф', 'Лёгкий']
+        ],
+    }
+];

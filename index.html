@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière — косметика и парфюм, 3D-витрина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__logo" id="logo">Lumière</div>
+        <nav class="header__nav" id="nav">
+            <a href="#" data-nav="all">Каталог</a>
+            <a href="#" data-nav="face">Уход за лицом</a>
+            <a href="#" data-nav="makeup">Макияж</a>
+            <a href="#" data-nav="perfume">Парфюм</a>
+            <a href="#" data-nav="contacts">Контакты</a>
+        </nav>
+        <button class="pill-btn" id="favNavBtn">♡ <span class="pill-btn__text">Избранное</span> <span class="badge-count" id="favCount">0</span></button>
+        <button class="pill-btn" id="cartBtn">🛒 <span class="pill-btn__text">Корзина</span> <span class="badge-count" id="cartCount">0</span></button>
+    </header>
+
+    <main class="main">
+        <!-- ===== КАТАЛОГ ===== -->
+        <section class="view" id="view-catalog">
+            <div class="hero" id="hero">
+                <div class="hero__text">
+                    <p class="hero__tag">Коллекция 2026</p>
+                    <h1>Красота, которую можно рассмотреть со всех сторон</h1>
+                    <p class="hero__sub">Крутите каждый флакон в 3D, выбирайте цвет и оттенок — и только потом кладите в корзину.</p>
+                    <button class="btn btn--primary hero__btn" id="heroBtn">Смотреть каталог</button>
+                </div>
+                <div class="hero__img" id="heroImg"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div>
+            </div>
+
+            <div class="pills" id="pills"></div>
+
+            <div class="catalog__head">
+                <div>
+                    <h2 id="catalogTitle">Каталог</h2>
+                    <p class="catalog__count" id="catalogCount"></p>
+                </div>
+                <div class="catalog__tools">
+                    <input type="search" id="search" placeholder="Поиск по названию…" />
+                    <select id="sort">
+            <option value="default">По умолчанию</option>
+            <option value="cheap">Сначала дешёвые</option>
+            <option value="expensive">Сначала дорогие</option>
+            <option value="rating">По рейтингу</option>
+          </select>
+                </div>
+            </div>
+            <div class="grid" id="grid"></div>
+            <p class="empty" id="empty" hidden>Ничего не найдено</p>
+        </section>
+
+        <!-- ===== СТРАНИЦА ТОВАРА ===== -->
+        <section class="view" id="view-product" hidden>
+            <button class="back" id="backBtn">← Назад в каталог</button>
+            <p class="breadcrumbs" id="crumbs"></p>
+            <div class="showcase">
+                <section class="showcase__view">
+                    <div class="viewer" id="viewer">
+                        <div id="canvas-container" class="viewer__canvas"></div>
+                        <div id="hotspots" class="hotspots"></div>
+                        <div id="overlay" class="viewer__overlay"><span class="spinner"></span>Загрузка 3D-модели…</div>
+                    </div>
+                    <div class="toolbar">
+                        <button class="chip chip--on" id="rotateBtn">⟳ Автовращение</button>
+                        <button class="chip" id="wireBtn">◫ Каркас</button>
+                        <button class="chip" id="handBtn">✋ В руке</button>
+                        <button class="chip chip--on" id="hotBtn">● Подсказки</button>
+                        <button class="chip" id="resetBtn">⌖ Сбросить вид</button>
+                    </div>
+                    <p class="hint" id="hint">ЛКМ — вращать · колесо — приблизить · ПКМ — сдвинуть · «+» — подсказки</p>
+                </section>
+                <section class="info" id="info"></section>
+            </div>
+            <div class="reviews" id="reviews"></div>
+            <div class="related" id="related"></div>
+        </section>
+
+        <!-- ===== КОРЗИНА ===== -->
+        <section class="view" id="view-cart" hidden>
+            <h2 class="view__title">Корзина</h2>
+            <div id="cartBox"></div>
+        </section>
+
+        <!-- ===== ОФОРМЛЕНИЕ ЗАКАЗА ===== -->
+        <section class="view" id="view-checkout" hidden>
+            <h2 class="view__title">Оформление заказа</h2>
+            <div class="checkout" id="checkoutBox"></div>
+        </section>
+
+        <!-- ===== ЗАКАЗ ОФОРМЛЕН ===== -->
+        <section class="view" id="view-success" hidden>
+            <div id="successBox"></div>
+        </section>
+
+        <!-- ===== КОНТАКТЫ ===== -->
+        <section class="view" id="view-contacts" hidden>
+            <h2 class="view__title">Контакты</h2>
+            <div class="contacts">
+                <div class="contacts__info">
+                    <p>📍 г. Бишкек, пр. Чуй, 100</p>
+                    <p>📞 +996 555 12-34-56</p>
+                    <p>✉️ hello@lumiere.kg</p>
+                    <p>🕘 Ежедневно с 10:00 до 20:00</p>
+                </div>
+                <form class="contacts__form" id="contactForm">
+                    <input type="text" id="cName" placeholder="Ваше имя" required />
+                    <input type="email" id="cMail" placeholder="Email" required />
+                    <textarea id="cMsg" rows="4" placeholder="Сообщение" required></textarea>
+                    <button class="btn btn--primary" type="submit">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div>
+                <div class="header__logo">Lumière</div>
+                <p>Косметика и парфюм с 3D-обзором.<br />Учебный проект, 2026.</p>
+            </div>
+            <div>
+                <h4>Покупателям</h4>
+                <p>Доставка 300 сом, бесплатно от 5 000 сом<br />Возврат в течение 14 дней</p>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p>+996 555 12-34-56<br />hello@lumiere.kg</p>
+            </div>
+        </div>
+    </footer>
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
